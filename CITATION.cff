@@ -1,13 +1,30 @@
 cff-version: 1.2.0
-message: "If you use these notebooks, please cite them as below."
+message: "If you use this code or data, please cite the paper below."
+type: software
+title: "Code and data for: On the calculation of higher-order pressure derivatives in thermal field theories"
 authors:
   - family-names: Gholami
     given-names: Hosein
-    orcid: https://orcid.org/0009-0003-3194-926X
-title: "Mean-field symblolic pressure expansion coeffcicients"
-licence: MIT
-url: "https://github.com/PsiPhiDelta/PressureExpansion.git"
-repository-code: "https://github.com/PsiPhiDelta/PressureExpansion.git"
-version: 1.0.0
-identifiers:
-date-released: 2025-01-07
+    orcid: "https://orcid.org/0009-0003-3194-926X"
+    affiliation: "University of Southampton"
+license: MIT
+repository-code: "https://github.com/PsiPhiDelta/PressureExpansion"
+url: "https://github.com/PsiPhiDelta/PressureExpansion"
+version: 2.0.0
+keywords:
+  - thermal field theory
+  - equation of state
+  - pressure derivatives
+  - susceptibilities
+  - automatic differentiation
+  - mean-field theory
+preferred-citation:
+  type: article
+  title: "On the calculation of higher-order pressure derivatives in thermal field theories"
+  authors:
+    - family-names: Gholami
+      given-names: Hosein
+      orcid: "https://orcid.org/0009-0003-3194-926X"
+  doi: "10.48550/arXiv.2501.05192"
+  url: "https://arxiv.org/abs/2501.05192"
+  year: 2025

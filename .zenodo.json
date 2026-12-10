@@ -1,0 +1,31 @@
+{
+  "title": "Code and data for: On the calculation of higher-order pressure derivatives in thermal field theories",
+  "upload_type": "software",
+  "version": "2.0.0",
+  "description": "<p>Julia implementation, test suite, scripts, and numerical data for all figures and tables of H. Gholami, <em>On the calculation of higher-order pressure derivatives in thermal field theories</em> (arXiv:2501.05192), together with two Mathematica notebooks. The first derives symbolic expressions for pressure derivatives of any order from successive Jacobians, and the second applies them to the two-flavor Nambu&ndash;Jona-Lasinio model.</p>",
+  "creators": [
+    {
+      "name": "Gholami, Hosein",
+      "affiliation": "University of Southampton",
+      "orcid": "0009-0003-3194-926X"
+    }
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "keywords": [
+    "thermal field theory",
+    "equation of state",
+    "pressure derivatives",
+    "susceptibilities",
+    "automatic differentiation",
+    "mean-field theory"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "arXiv:2501.05192",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint",
+      "scheme": "arxiv"
+    }
+  ]
+}

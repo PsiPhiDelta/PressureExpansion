@@ -1,0 +1,45 @@
+# scripts/checks.jl, sections: agree cep timing bigfloat cpp
+# Hard way vs easy way at test points (normwise relative deviation at second and third order)
+NJL, χ = {M}                 x = [0.1, 420.0]           second 1.9e-15  third 6.4e-13
+NJL, χ = {M}                 x = [150.0, 0.0]           second 1.9e-16  third 5.7e-16
+2SC                          x = [40.0, 400.0]          second 4.6e-15  third 5.3e-14
+2SC                          x = [10.0, 380.0]          second 3.5e-15  third 1.1e-12
+2SC, T = 0                   x = [400.0]                second 4.8e-15  third 8.5e-16
+magnetized NJL               x = [150.0, 0.0, 100000.0] second 2.9e-15  third 6.5e-15
+magnetized NJL               x = [5.0, 450.0, 100000.0] second 2.1e-16  third 6.8e-15
+CMF                          x = [10.0, 930.0]          second 8.0e-16  third 7.0e-14
+CMF                          x = [24.0, 940.0]          second 2.1e-15  third 3.1e-14
+three-flavor NJL, neutral    x = [500.0]                second 2.5e-16  third 7.6e-16
+three-flavor NJL, neutral    x = [650.0]                second 1.4e-16  third 7.9e-15
+three-flavor NJL, symmetric  x = [650.0]                second 4.8e-16  third 1.7e-15
+maximum over all test points: second 4.8e-15  third 1.1e-12
+
+# CMF near the critical endpoint: hard vs easy, pointwise, on the grid 905 ≤ μ_B ≤ 911 MeV
+T = 16.5 MeV: second order max 8.0e-10 (μ_B = 908.08 MeV), third order max 6.8e-08 (μ_B = 908.08 MeV)
+T = 20.0 MeV: second order max 3.3e-13 (μ_B = 905.34 MeV), third order max 1.6e-12 (μ_B = 905.34 MeV)
+T = 24.0 MeV: second order max 9.8e-14 (μ_B = 907.04 MeV), third order max 8.6e-13 (μ_B = 905.16 MeV)
+
+# Fourth order on all grid points: 2n+1 rule (c04) vs nested duals (c04_easy)
+T =  6.0 MeV: 597 points, relative to max|c04| 1.1e-12 (μ_B = 919.50 MeV), pointwise 1.6e-12 (μ_B = 920.50 MeV)
+T = 12.0 MeV: 597 points, relative to max|c04| 9.4e-13 (μ_B = 914.50 MeV), pointwise 2.0e-12 (μ_B = 915.50 MeV)
+T = 16.5 MeV: 597 points, relative to max|c04| 3.4e-10 (μ_B = 908.08 MeV), pointwise 1.8e-07 (μ_B = 908.08 MeV)
+T = 20.0 MeV: 597 points, relative to max|c04| 4.7e-09 (μ_B = 902.50 MeV), pointwise 5.7e-09 (μ_B = 902.50 MeV)
+T = 24.0 MeV: 597 points, relative to max|c04| 4.5e-10 (μ_B = 897.25 MeV), pointwise 5.0e-10 (μ_B = 897.25 MeV)
+points above 1e-10 relative to max|c04|: 3 of 2985
+  T = 20.0 MeV, μ_B = 902.50 MeV: 4.7e-09
+  T = 24.0 MeV, μ_B = 897.25 MeV: 4.5e-10
+  T = 16.5 MeV, μ_B = 908.08 MeV: 3.4e-10
+
+# CMF: time per point for ∂⁴P/∂μ_B⁴ and ∂⁵P/∂μ_B⁵ (2n+1 rule with n = 2, including both linear solves, vs nested duals through the gap solver)
+T = 16.5 MeV, μ_B = 908.16 MeV: fourth 0.31 ms vs 7.3 ms, fifth 0.45 ms vs 24.7 ms
+T =  6.0 MeV, μ_B = 930.00 MeV: fourth 0.29 ms vs 6.5 ms, fifth 0.46 ms vs 24.7 ms
+
+# c04 in 256-bit arithmetic at the three grid points with the largest deviation between the routes (relative to max|c04| at that T)
+T = 20.0 MeV, μ_B = 902.50 MeV: routes differ by 4.7e-09; from 256 bits, 2n+1 rule 3.9e-09, nested duals 8.1e-10
+T = 24.0 MeV, μ_B = 897.25 MeV: routes differ by 4.5e-10; from 256 bits, 2n+1 rule 2.4e-10, nested duals 2.2e-10
+T = 16.5 MeV, μ_B = 908.08 MeV: routes differ by 3.4e-10; from 256 bits, 2n+1 rule 4.4e-10, nested duals 1.1e-10
+
+# C++ library (mfderiv showcase output) vs data/beta_neutral.csv, maximum relative deviation
+214 common points (μ = 374 to 800 MeV): P 1.7e-11, n 3.7e-12, c_s² 2.8e-12
+  above 5e-12 at μ = 376 MeV (P = 4.60e+05 MeV⁴): P 8.6e-12, n 2.2e-12, c_s² 2.8e-12
+  above 5e-12 at μ = 378 MeV (P = 8.46e+05 MeV⁴): P 1.7e-11, n 5.3e-13, c_s² 1.2e-12

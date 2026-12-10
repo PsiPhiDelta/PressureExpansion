@@ -1,32 +1,41 @@
-# Symbolic Pressure Derivatives in Mean-Field Models
+# Pressure derivatives in thermal field theories: code and data
 
-This repository contains a Mathematica implementation for calculating higher-order derivatives of the thermodynamic pressure in mean-field thermal field theories using a Jacobian-based symbolic approach. The method avoids numerical instabilities associated with finite-difference schemes and provides a robust framework for studying thermodynamic properties in strongly interacting matter.
+Code and data accompanying
 
-## Key Features
-- **Symbolic Derivative Calculation**: Automatically handles higher-order pressure derivatives up to any desired order.
-- **Examples Included**:
-  - Single internal parameter models (e.g., constituent quark mass).
-  - Two internal parameter models (e.g., constituent quark mass and diquark gap).
-- **Comparison with Finite-Difference Methods**: Demonstrates improved stability and accuracy.
+> H. Gholami, *On the calculation of higher-order pressure derivatives in thermal field theories*,
+> [arXiv:2501.05192](https://arxiv.org/abs/2501.05192).
 
-## Files
-- **`symbolic_pressure_derivatives.nb`**: The main Mathematica notebook implementing the symbolic calculation of higher-order derivatives in models with one or two internal parameters. Includes:
-  - Examples for calculating coefficients \( c_{mn} \) symbolically.
-  - Recursive relations for extending to arbitrary orders.
-- **`NJL-2f.nb`**: A Mathematica notebook containing calculations specific to the two-flavor NJL model discussed in the paper. This file includes:
-  - Detailed derivations of pressure derivatives for the two-flavor NJL model.
-  - Examples tailored to the theoretical framework presented in the paper.
-These files are complementary to the paper and provides detailed insights and minimal tools for extending the analysis.
+In the models considered here, the pressure is minus the value of an effective potential at a
+stationary point in internal variables (condensates, gaps, vector fields), which therefore depend
+on the external variables (temperature, chemical potentials, external fields). The code computes
+pressure derivatives of any order that include this dependence.
 
-## Usage
-1. Open the notebook `symbolic_pressure_derivatives.nb` in Mathematica.
-2. Follow the instructions in the file to compute specific pressure derivatives for your chosen model.
-3. For the two-flavor NJL model, refer to the `NJL-2f.nb` file for the detailed derivations and computations.
-4. Customize the symbolic framework for additional constraints or parameters as needed.
+## Contents
+
+| path | content |
+|---|---|
+| `code/` | Julia implementation, all model potentials of the paper, test suite, the scripts that produce every figure and table, and the numerical data shown in them. See [`code/README.md`](code/README.md). |
+| `symbolic_pressure_derivatives.nb` | Mathematica notebook that derives symbolic expressions for pressure derivatives of any order from successive Jacobians, for one or two internal variables. |
+| `NJL-2f.nb` | Mathematica notebook that applies these expressions to the two-flavor Nambu–Jona-Lasinio model. |
+
+## Quick start
+
+```sh
+julia --project=code -e 'using Pkg; Pkg.instantiate()'
+julia --project=code code/test/runtests.jl
+```
+
+[`code/README.md`](code/README.md) explains how to reproduce all figures and tables. A C++
+implementation of the same method is available as [mfderiv](https://github.com/PsiPhiDelta/mfderiv).
+
+## Citation
+
+If you use this code or data, please cite the paper above. Citation metadata is in `CITATION.cff`.
+
+## License
+
+MIT, see `LICENSE`.
 
 ## Author
-**M. Hosein Gholami**  
-TU Darmstadt  
-Email: [mohammadhossein.gholami@tu-darmstadt.de](mailto:mohammadhossein.gholami@tu-darmstadt.de)
 
-Email: [mohogholami@gmail.com](mailto:mohogholami@gmail.com)
+Hosein Gholami, University of Southampton and TU Darmstadt, H.Gholami@soton.ac.uk
